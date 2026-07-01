@@ -41,20 +41,54 @@ spring:
       hibernate:
         format_sql: true # Formatea el SQL para que sea legible
 
-# ===================================
-# Configuración del Cliente Eureka
-# ===================================
-eureka:
-  client:
-    register-with-eureka: true # Se registra en el servidor central de Juan
-    fetch-registry: true   # Descarga la lista de los otros servicios (clientes, usuarios, productos)
-    service-url:
-      defaultZone: http://localhost:8761/eureka/ # Dirección del servidor Eureka
-  instance:
-    prefer-ip-address: true # Facilita la comunicación interna mediante IP
 
 jwt:
   # Esta es una clave secreta generada en Hexadecimal (Mínimo 256 bits requeridos por seguridad)
   secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
   # Tiempo de vida del token en milisegundos (86400000 ms = 1 día)
   expiration: 86400000
+
+
+eureka:
+
+ client:
+
+  register-with-eureka: true
+
+  fetch-registry: true
+
+  service-url:
+
+   defaultZone: https://eureka-server-wp64.onrender.com/eureka/
+
+
+ instance:
+
+  prefer-ip-address: false
+
+  hostname: ${RENDER_EXTERNAL_HOSTNAME:localhost}
+
+
+  secure-port-enabled: true
+
+  secure-port: 443
+
+  non-secure-port-enabled: false
+
+
+  home-page-url: https://${RENDER_EXTERNAL_HOSTNAME}/
+
+  status-page-url: https://${RENDER_EXTERNAL_HOSTNAME}/actuator/info
+
+  health-check-url: https://${RENDER_EXTERNAL_HOSTNAME}/actuator/health
+springdoc:
+
+ api-docs:
+
+  enabled: true
+
+ swagger-ui:
+
+  enabled: true
+
+  path: /doc/swagger-ui.html

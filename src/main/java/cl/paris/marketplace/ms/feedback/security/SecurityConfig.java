@@ -26,7 +26,15 @@ public class SecurityConfig {
         http
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(auth -> auth
-                // Absolutamente todas las peticiones a la administración requieren estar autenticadas
+                // Se libera el acceso a Swagger y documentación
+                .requestMatchers("/error",
+                                 "/v3/api-docs",
+                                 "/v3/api-docs/**",
+                                 "/swagger-ui/**",
+                                 "/swagger-ui.html",
+                                 "/doc/swagger-ui/**",
+                                 "/doc/swagger-ui.html/**").permitAll() 
+                // Absolutamente todas las demás peticiones a la administración requieren estar autenticadas
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session
